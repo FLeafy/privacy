@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Listing &amp; Price Exporter for Carousell</title>
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-subtle: #F8F9FA;
+      --border: #E5E7EB;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --accent-focus: #2563EB;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .meta {
+      margin: 0 0 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .summary-box {
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    h2 {
+      margin: 24px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 1px 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    a {
+      color: var(--accent-focus);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+      </svg>
+      <h1>Privacy Policy — Listing &amp; Price Exporter for Carousell</h1>
+    </header>
+
+    <p class="meta">Effective date: December 21, 2026</p>
+
+    <div class="summary-box">
+      All Carousell listing data, live market price comps, and exported CSV spreadsheets are processed 100% locally inside your Chrome browser. No listing data or browsing activity is ever sent to any external server.
+    </div>
+
+    <h2>1. Listing Data &amp; Local Processing</h2>
+    <p>
+      Listing &amp; Price Exporter for Carousell passively reads Carousell search (<code>listingCard</code>) and Carousell Certified (<code>productCard</code>) JSON responses, along with page-hydrated search data, inside your active browser tab while you browse supported Carousell domains.
+    </p>
+    <ul>
+      <li>Parsed listing details are held temporarily in tab memory solely to compute local market price statistics (median, average, and price range) and generate your CSV file.</li>
+      <li>Captured listings are automatically cleared from memory when you navigate to a new search URL or click Clear.</li>
+      <li>No listing IDs, titles, prices, seller usernames, search queries, or browsing history are ever transmitted to any external server.</li>
+      <li>The extension includes zero analytics, zero telemetry, zero ads, and zero third-party tracking scripts.</li>
+    </ul>
+
+    <h2>2. Optional Pro License Verification</h2>
+    <p>
+      If you choose to unlock unlimited CSV exports with a Pro license key, the extension sends only the license key you enter and the product identifier to Gumroad's license verification endpoint (<code>https://api.gumroad.com/v2/licenses/verify</code>) over HTTPS.
+    </p>
+    <p>
+      Once verified, only your unlock status and license key (<code>isPro</code>, <code>licenseKey</code>) are stored locally in Chrome via <code>chrome.storage.local</code>. You can clear this stored key at any time using the <strong>Remove key</strong> link in the extension footer.
+    </p>
+
+    <h2>3. Browser Permissions</h2>
+    <ul>
+      <li><code>activeTab</code>: Detects whether your active tab is on a supported Carousell region and communicates with the page's local capture script when you open the popup.</li>
+      <li><code>downloads</code>: Saves the locally generated CSV spreadsheet directly to your computer.</li>
+      <li><code>storage</code>: Saves your optional Pro license status locally in <code>chrome.storage.local</code>.</li>
+      <li>Host permissions for <code>https://www.carousell.sg/*</code>, <code>https://www.carousell.com.hk/*</code>, <code>https://www.carousell.com.my/*</code>, <code>https://tw.carousell.com/*</code>, <code>https://www.carousell.ph/*</code>, and <code>https://id.carousell.com/*</code>: Required to passively read Carousell search response payloads locally while you browse listings.</li>
+      <li>Host permission for <code>https://api.gumroad.com/*</code>: Used strictly when you click Activate to verify an optional Pro license key.</li>
+    </ul>
+
+    <h2>4. Contact</h2>
+    <p>
+      Questions about this privacy policy can be directed to the support contact listed on the Chrome Web Store or Gumroad product page.
+    </p>
+
+    <footer class="footer">
+      Listing &amp; Price Exporter for Carousell — Independent local-first browser utility, not affiliated with Carousell.
+    </footer>
+  </main>
+</body>
+</html>
