@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — ReorderSheet</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f7f7f7;
+        --border: #e3e3e3;
+        --text: #1a1a1a;
+        --muted: #5c5c5c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 20px 64px;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      header {
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+
+      .meta {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      ul {
+        margin: 0 0 16px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 6px;
+      }
+
+      .callout {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 20px 0;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          monospace;
+        font-size: 13px;
+        background: var(--surface);
+        padding: 1px 5px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Privacy Policy — ReorderSheet</h1>
+        <p class="meta">
+          Low-Stock &amp; Supplier Reorder Sheet for Shopify &middot; Last
+          updated: December 27, 2026
+        </p>
+      </header>
+
+      <div class="callout">
+        <strong>Summary:</strong> ReorderSheet is a read-only inventory planning
+        utility. It reads only product/inventory data and non-PII 30-day order
+        line-item quantities. It collects and stores
+        <strong>zero customer personal data</strong> (no names, emails, phone
+        numbers, or shipping/billing addresses).
+      </div>
+
+      <h2>1. Data We Access (Read-Only Shopify API Scopes)</h2>
+      <p>
+        When you install ReorderSheet on your Shopify store, the app requests
+        only minimal, read-only permissions:
+        <code>read_products</code>, <code>read_inventory</code>, and
+        <code>read_orders</code>. ReorderSheet does <strong>not</strong> request
+        <code>read_customers</code> or write access to your store or theme.
+      </p>
+      <ul>
+        <li>
+          <strong>Products &amp; Inventory:</strong> Product title, variant
+          title, SKU, vendor/supplier name, inventory tracking status, current
+          inventory quantity, and unit cost.
+        </li>
+        <li>
+          <strong>30-Day Order Velocity (Non-PII):</strong> Non-cancelled order
+          line-item variant IDs and quantities sold from the trailing 30 days,
+          computed transiently in memory to calculate daily sales velocity and
+          suggested reorder quantities.
+        </li>
+      </ul>
+
+      <h2>2. Zero Customer Personal Data (PII)</h2>
+      <p>
+        ReorderSheet does <strong>not</strong> access, collect, process, or
+        store any customer personal identifiable information (PII), including
+        customer names, email addresses, phone numbers, IP addresses, payment
+        details, or shipping/billing addresses.
+      </p>
+
+      <h2>3. Data Storage &amp; Security</h2>
+      <p>
+        ReorderSheet stores only the Shopify OAuth session credentials required
+        to authenticate your store with the Shopify Admin API (such as shop
+        domain, granted scopes, and OAuth access tokens) in an encrypted
+        PostgreSQL database. Product catalog rows, sales velocity calculations,
+        and generated CSV/PDF Purchase Orders are computed on demand and are not
+        persisted on our servers. Purchase Order exports are generated directly
+        in your browser.
+      </p>
+
+      <h2>4. Data Sharing &amp; Third Parties</h2>
+      <p>
+        We do not sell, rent, or share merchant or store data with any third
+        parties for advertising, analytics, or marketing purposes. Data is
+        processed solely by our infrastructure providers (application hosting
+        and managed PostgreSQL database) strictly to operate the app.
+      </p>
+
+      <h2>5. Mandatory Shopify Privacy &amp; GDPR Webhooks</h2>
+      <p>
+        ReorderSheet implements and verifies all mandatory Shopify compliance
+        webhooks using HMAC signature verification:
+      </p>
+      <ul>
+        <li>
+          <code>customers/data_request</code> — Acknowledged immediately;
+          ReorderSheet stores zero customer personal data.
+        </li>
+        <li>
+          <code>customers/redact</code> — Acknowledged immediately; ReorderSheet
+          stores zero customer personal data.
+        </li>
+        <li>
+          <code>shop/redact</code> &amp; <code>app/uninstalled</code> —
+          Permanently deletes all stored Shopify OAuth session records for the
+          uninstalled shop from our PostgreSQL database.
+        </li>
+      </ul>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes
+        in our practices or legal requirements. Any updates will be posted on
+        this page with a revised &ldquo;Last updated&rdquo; date.
+      </p>
+
+      <h2>7. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy or data handling in
+        ReorderSheet, please contact support via the Shopify App Store listing
+        support link.
+      </p>
+
+      <footer>
+        &copy; 2026 ReorderSheet. All rights reserved.
+      </footer>
+    </main>
+  </body>
+</html>
